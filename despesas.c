@@ -35,4 +35,17 @@ static int posicaoValida(const Despesas *d, int pos){
     return pos >= 0 && pos < d ->quantidade;
 }
 
-// Registrar despesas (Create)
+// Create - Registrar despesas
+
+int registrarDespesa(Despesas *d, float valor) {
+
+    if (despesasCheias(d) || !isfinite(valor) || valor < 0) {
+        return 0;
+    }
+
+    d->vetor[d->quantidade] = valor;
+
+    d->quantidade++;
+
+    return 1;
+}
