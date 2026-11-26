@@ -13,3 +13,7 @@ void liberarDespesas(Despesas *d);
 int quantidadeDespesas(const Despesas *d);
 int despesasCheias(const Despesas *d);
 int despesasVazias(const Despesas *d;
+
+//Create - Registrar
+int registrarDespesa(Despesas *d,float valor);
+
