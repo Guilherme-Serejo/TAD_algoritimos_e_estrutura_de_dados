@@ -17,3 +17,10 @@ int despesasVazias(const Despesas *d;
 //Create - Registrar
 int registrarDespesa(Despesas *d,float valor);
 
+//Read - Consultar
+int consultarDespesa(const Despesas *d, int pos, float *valor);
+double totalDespesas(const Despesas *d);
+double mediaDespesas(const Despesas *d);
+int maiorDespesa(const Despesas *d);
+int menorDespesa(const Despesas *d);
+
