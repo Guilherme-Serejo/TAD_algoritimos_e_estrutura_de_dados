@@ -5,3 +5,6 @@
 
 typedef struct Despesas Despesas;
 
+// Inicialização e liberação
+Despesas *criarDespesas(void);
+void liberarDespesas(Despesas *d);
