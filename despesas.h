@@ -8,3 +8,8 @@ typedef struct Despesas Despesas;
 // Inicialização e liberação
 Despesas *criarDespesas(void);
 void liberarDespesas(Despesas *d);
+
+// Verificações
+int quantidadeDespesas(const Despesas *d);
+int despesasCheias(const Despesas *d);
+int despesasVazias(const Despesas *d;
