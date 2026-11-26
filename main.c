@@ -51,22 +51,90 @@ void menuRegistrar(Despesas *d){
 }
 // =====================================
 // BLOCO 3 - Menu de consulta (Read)
-// Integrante 2
 // =====================================
 
 
 // =====================================
 // BLOCO 4 - Menu de alteracao (Update)
-// Integrante 3
 // =====================================
 
 
 // =====================================
 // BLOCO 5 - Menu de exclusao (Delete)
-// Integrante 3
 // =====================================
 
 
 // =====================================
 // BLOCO 6 - Funcao principal
 // =====================================
+int main(void) {
+
+    Despesas *d = criarDespesas();
+    int opcao = 0;
+
+    if (d == NULL) {
+        printf("Erro na alocacao de memoria\n");
+        return 1;
+    }
+
+    while (opcao != 5) {
+
+        printf("\n======== Despesas ========\n");
+        printf("1 - Registrar despesas\n");
+        printf("2 - Consultar despesas\n");
+        printf("3 - Alterar despesas\n");
+        printf("4 - Deletar despesas\n");
+        printf("5 - Sair\n");
+
+        if (!lerInteiro("Digite uma opcao: ", &opcao)) {
+            break;
+        }
+
+        // Create
+        if (opcao == 1) {
+            menuRegistrar(d);
+        }
+
+        // Read
+        else if (opcao == 2) {
+            menuConsultar(d);
+        }
+
+        // Update
+        else if (opcao == 3) {
+            menuAlterar(d);
+        }
+
+        // Delete
+        else if (opcao == 4) {
+            menuDeletar(d);
+        }
+
+        // Verificacao de opcao invalida
+        else if (opcao != 5) {
+            printf("Digite uma opcao valida (1 a 5)!\n");
+        }
+    }
+
+    // Liberacao da memoria
+    liberarDespesas(d);
+
+    printf("\nAte mais...\n");
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
