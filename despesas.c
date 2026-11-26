@@ -22,6 +22,17 @@ void liberarDespesas(Despesas *d){
   free(d);
 }
 
-// Bloco 3 - Funcoes de verificacao
+// Funcoes de verificacao
+int quantidadeDespesas(const Despesas *d){
+    return d->quantidade;
+}
 
-// Bloco 4 - Registrar despesas (Create)
+int despesasVazias(const Despesas *d){
+    return d->quantidade == 0;
+}
+
+static int posicaoValida(const Despesas *d, int pos){
+    return pos >= 0 && pos < d ->quantidade;
+}
+
+// Registrar despesas (Create)
