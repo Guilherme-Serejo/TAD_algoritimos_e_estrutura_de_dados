@@ -12,10 +12,10 @@ void liberarDespesas(Despesas *d);
 // Verificações
 int quantidadeDespesas(const Despesas *d);
 int despesasCheias(const Despesas *d);
-int despesasVazias(const Despesas *d;
+int despesasVazias(const Despesas *d);
 
 // Create - Registrar
-int registrarDespesa(Despesas *d,float valor);
+int registrarDespesa(Despesas *d, float valor);
 
 // Read - Consultar
 int consultarDespesa(const Despesas *d, int pos, float *valor);
@@ -25,10 +25,10 @@ int maiorDespesa(const Despesas *d);
 int menorDespesa(const Despesas *d);
 
 // Update - Alterar
-int alterarDespesas(Despesas *d,int pos, float valor);
+int alterarDespesa(Despesas *d, int pos, float valor);
 
 // Delete - Deletar
-int deletarDespesas(Despesas *d, int pos);
-void deletarTodas( Despesas *d);
+int deletarDespesa(Despesas *d, int pos);
+void deletarTodas(Despesas *d);
 
 #endif
