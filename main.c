@@ -1,4 +1,6 @@
+#include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include "despesas.h"
 
 //Declaracao das funcoes auxiliares
@@ -19,6 +21,86 @@ void menuDeletar(Despesas *d);
 // BLOCO 1 - Funcoes auxiliares
 // =====================================
 
+int lerInteiro(const char *mensagem, int *valor) {
+    char buffer[100];
+    char extra;
+
+    while (1) {
+        printf("%s", mensagem);
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+            return 0; // Erro de leitura
+        }
+
+        // Verifica se leu exatamente um inteiro e nenhum caractere invalido apos ele
+        if (sscanf(buffer, " %d %c", valor, &extra) == 1) {
+            return 1;
+        }
+
+        printf("Entrada invalida! Digite um numero inteiro.\n");
+    }
+}
+
+int lerFloat(const char *mensagem, float *valor) {
+    char buffer[100];
+    char extra;
+
+    while (1) {
+        printf("%s", mensagem);
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+            return 0; // Erro de leitura
+        }
+
+        // Verifica se leu exatamente um float e nenhum caractere invalido antes(retorna 0) ou apos(retorna 2) dele
+        if (sscanf(buffer, " %f %c", valor, &extra) == 1) {
+            return 1;
+        }
+
+        printf("Entrada invalida! Digite apenas um valor numerico.\n");
+    }
+}
+
+int confirmar(const char *mensagem) {
+    char buffer[100];
+    char resposta;
+    char extra;
+
+    while (1) {
+        printf("%s (S/N): ", mensagem);
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+            return 0;
+        }
+
+        if (sscanf(buffer, " %c %c", &resposta, &extra) == 1) {
+            resposta = (char)toupper((unsigned char)resposta);
+            if (resposta == 'S') {
+                return 1;
+            }
+            if (resposta == 'N') {
+                return 0;
+            }
+        }
+
+        printf("Opcao invalida! Digite S para Sim ou N para Nao.\n");
+    }
+}
+
+void exibirDespesas(const Despesas *d) {
+    int qtd = quantidadeDespesas(d);
+    float valor;
+
+    if (despesasVazias(d)) {
+        printf("\nNenhuma despesa registrada.\n");
+        return;
+    }
+
+    printf("\n--- Lista de Despesas ---\n");
+    for (int i = 0; i < qtd; i++) {
+        if (consultarDespesa(d, i, &valor)) {
+            printf("%d - R$ %.2f\n", i + 1, valor);
+        }
+    }
+    printf("-------------------------\n");
+}
 
 // =====================================
 // BLOCO 2 - Menu de registro (Create)
