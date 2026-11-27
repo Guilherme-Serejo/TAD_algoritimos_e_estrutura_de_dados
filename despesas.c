@@ -70,11 +70,78 @@ int registrarDespesa(Despesas *d, float valor) {
 // BLOCO 5 - Read (Consultar despesas)
 // ========================================
 
+int consultarDespesa(const Despesas *d, int pos, float *valor) {
+    if (d == NULL || valor == NULL || !posicaoValida(d, pos)) {
+        return 0;
+    }
+
+    *valor = d->vetor[pos];
+    return 1;
+}
+
+double totalDespesas(const Despesas *d) {
+    if (d == NULL || despesasVazias(d)) {
+        return 0.0;
+    }
+
+    double total = 0.0;
+    for (int i = 0; i < d->quantidade; i++) {
+        total += d->vetor[i];
+    }
+
+    return total;
+}
+
+double mediaDespesas(const Despesas *d) {
+    if (d == NULL || despesasVazias(d)) {
+        return 0.0;
+    }
+
+    return totalDespesas(d) / d->quantidade;
+}
+
+int maiorDespesa(const Despesas *d) {
+    if (d == NULL || despesasVazias(d)) {
+        return -1;
+    }
+
+    int idxMaior = 0;
+    for (int i = 1; i < d->quantidade; i++) {
+        if (d->vetor[i] > d->vetor[idxMaior]) {
+            idxMaior = i;
+        }
+    }
+
+    return idxMaior;
+}
+
+int menorDespesa(const Despesas *d) {
+    if (d == NULL || despesasVazias(d)) {
+        return -1;
+    }
+
+    int idxMenor = 0;
+    for (int i = 1; i < d->quantidade; i++) {
+        if (d->vetor[i] < d->vetor[idxMenor]) {
+            idxMenor = i;
+        }
+    }
+
+    return idxMenor;
+}
 
 // ========================================
 // BLOCO 6 - Update (Alterar despesas)
 // ========================================
 
+int alterarDespesa(Despesas *d, int pos, float valor) {
+    if (d == NULL || !posicaoValida(d, pos) || !isfinite(valor) || valor < 0) {
+        return 0;
+    }
+
+    d->vetor[pos] = valor;
+    return 1;
+}
 
 // ========================================
 // BLOCO 7 - Delete (Deletar despesas)
