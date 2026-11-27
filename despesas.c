@@ -147,4 +147,22 @@ int alterarDespesa(Despesas *d, int pos, float valor) {
 // BLOCO 7 - Delete (Deletar despesas)
 // ========================================
 
+int deletarDespesa(Despesas *d, int pos) {
+    if (d == NULL || !posicaoValida(d, pos)) {
+        return 0;
+    }
+
+    for (int i = pos; i < d->quantidade - 1; i++) {
+        d->vetor[i] = d->vetor[i + 1];
+    }
+
+    d->quantidade--;
+    return 1;
+}
+
+void deletarTodas(Despesas *d) {
+    if (d != NULL) {
+        d->quantidade = 0;
+    }
+}
 
