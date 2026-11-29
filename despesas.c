@@ -35,14 +35,26 @@ void liberarDespesas(Despesas *d) {
 // ========================================
 
 int quantidadeDespesas(const Despesas *d) {
+    if (d == NULL) {
+        return 0;
+    }
+
     return d->quantidade;
 }
 
 int despesasCheias(const Despesas *d) {
+    if (d == NULL) {
+        return 1;
+    }
+
     return d->quantidade >= MAX_DESPESAS;
 }
 
 int despesasVazias(const Despesas *d) {
+    if (d == NULL) {
+        return 1;
+    }
+
     return d->quantidade == 0;
 }
 
@@ -56,7 +68,7 @@ static int posicaoValida(const Despesas *d, int pos) {
 
 int registrarDespesa(Despesas *d, float valor) {
 
-    if (despesasCheias(d) || !isfinite(valor) || valor < 0) {
+    if (d == NULL || despesasCheias(d) || !isfinite(valor) || valor < 0) {
         return 0;
     }
 
@@ -165,4 +177,3 @@ void deletarTodas(Despesas *d) {
         d->quantidade = 0;
     }
 }
-
